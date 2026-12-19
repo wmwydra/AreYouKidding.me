@@ -2,8 +2,8 @@ import os
 import pickle
 from pathlib import Path
 
-# AreYouKidding.me/  (api/predictor.py -> api -> AreYouKidding.me)
-BASE_DIR = Path(__file__).resolve().parent.parent
+# AreYouKidding.me/  (app/api/predictor.py -> api -> app -> AreYouKidding.me)
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 MODEL_PATH = Path(os.getenv('MODEL_PATH', BASE_DIR / 'model' / 'artifacts' / 'humor_model.pkl'))
 THRESHOLD = float(os.getenv('THRESHOLD', '0.5'))

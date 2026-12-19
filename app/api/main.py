@@ -4,8 +4,8 @@ from contextlib import asynccontextmanager
 import uvicorn
 from fastapi import FastAPI, HTTPException, Response
 
-from api.predictor import MODEL_PATH, load_model, predict_joke
-from api.schemas import HealthStatus, Prediction, TextInput
+from app.api.predictor import MODEL_PATH, load_model, predict_joke
+from app.api.schemas import HealthStatus, Prediction, TextInput
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger('api')
@@ -64,4 +64,4 @@ def predict(data: TextInput):
 
 
 if __name__ == '__main__':
-    uvicorn.run('api.main:app', host='127.0.0.1', port=8000, reload=True)
+    uvicorn.run('app.api.main:app', host='127.0.0.1', port=8000, reload=True)
