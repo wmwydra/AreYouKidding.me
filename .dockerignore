@@ -1,0 +1,20 @@
+.git
+../zadanie_2_3_FastAPI_Docker/AreYouKidding.me/.gitignore
+.github
+.venv
+venv
+env
+__pycache__
+*.pyc
+.pytest_cache
+.idea
+.vscode
+*.ipynb_checkpoints
+
+# surowy dataset nie jest potrzebny w kontenerach
+data/
+
+tests/
+scripts/
+docs/
+*.md
