@@ -1,0 +1,14 @@
+# API
+fastapi==0.168.3
+uvicorn[standard]==0.54.0
+gunicorn
+pydantic
+
+# model - wersja scikit-learn MUSI być taka sama jak ta, w której trenowano model (.pkl)
+scikit-learn==1.9.1
+pandas
+numpy
+
+# frontend
+streamlit
+requests
