@@ -1,8 +1,11 @@
+"""Pydantic schemas for API requests and responses."""
 from pydantic import BaseModel, ConfigDict, Field
 
 
 # dane wejściowe - tekst wpisany przez użytkownika
 class TextInput(BaseModel):
+    """Text sent by the user."""
+
     model_config = ConfigDict(str_strip_whitespace=True)
 
     text: str = Field(
@@ -14,13 +17,17 @@ class TextInput(BaseModel):
 
 # odpowiedź model
 class Prediction(BaseModel):
+    """Prediction returned by the API."""
+
     text: str
     is_joke: bool
-    probability: float = Field(ge=0, le=1, description='Prawdopodobieństwo, że tekst jest żartem (haha%)')
+    probability: float = Field(ge=0, le=1, description='Probability that the text is a joke')
     label: str
 
 
 # odpowiedź endpoint
 class HealthStatus(BaseModel):
+    """API health status."""
+
     status: str
     model_loaded: bool

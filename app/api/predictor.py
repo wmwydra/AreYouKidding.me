@@ -1,3 +1,4 @@
+"""Loading the trained model and making predictions."""
 import os
 import pickle
 from pathlib import Path
@@ -11,6 +12,7 @@ THRESHOLD = float(os.getenv('THRESHOLD', '0.5'))
 
 # funkcja I - wczytanie modelu
 def load_model(model_path=MODEL_PATH):
+    """Load the model from a .pkl file."""
     model_path = Path(model_path)
 
     if not model_path.exists():
@@ -22,6 +24,7 @@ def load_model(model_path=MODEL_PATH):
 
 # funkcja II - predykcja dla jednego tekstu
 def predict_joke(model, text, threshold=THRESHOLD):
+    """Return the prediction for a single text."""
     probabilities = model.predict_proba([text])[0]
 
     classes = list(model.classes_)

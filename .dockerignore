@@ -1,5 +1,5 @@
 .git
-../zadanie_2_3_FastAPI_Docker/AreYouKidding.me/.gitignore
+.gitignore
 .github
 .venv
 venv
@@ -12,7 +12,7 @@ __pycache__
 *.ipynb_checkpoints
 
 # surowy dataset nie jest potrzebny w kontenerach
-data/
+data/*.csv
 
 tests/
 scripts/
